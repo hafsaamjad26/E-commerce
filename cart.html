@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elegant Perfumes</title>
+    <link rel="icon" type="image/x-icon" href="https://maazsafder.store/cdn/shop/files/MS_Logo_Gold-No_Shadow.png?v=1700499618&width=75">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    <header id="header">
+        <div class="social-icons">
+        <a href=" https://maazsafder.store/" target="_blank"><i class="fa-brands fa-facebook"></i></a>
+        <a href="https://www.youtube.com/channel/UCz0M2pV4jOUUQ88lOd2q08A" target="_blank"><i class="fa-brands fa-youtube"></i></a>
+        <a href=" https://instagram.com/maazsafder?utm_" target="_blank"><i class="fa-brands fa-square-instagram"></i></a>
+        <a href=" https://vt.tiktok.com/ZSja6xGMh/" target="_blank"><i class="fa-brands fa-tiktok"></i></a>
+        </div>
+        <h3>Standard Delivery in 3-4 Business Days</h3>
+    </header>
+    <!-- navbar -->
+    <nav class="nav-bar">
+        <i id="menu-icon" class="fa-solid fa-bars" ></i>
+       <div class="logo">
+            <img src="https://maazsafder.store/cdn/shop/files/MS_Logo_Gold-No_Shadow.png?v=1700499618&width=75" alt="logo">
+        </div>
+        
+         <!-- <div class="hamburger" id="hamburger"><i class="fas fa-bars"></i></div> -->
+        <div class="menu" id="menu">
+             <a href="index.html" target="_self">Home</a>
+             <a href="men.html" target="_self">Men Fragnances</a>
+             <a href="shop.html" target="_self">Women Scents</a>
+             <a href="blog.html" target="_self">Blogs</a>
+             <a href="contact.html" target="_self">Contact & Outlets</a>
+        </div>
+
+         <div class="icons">
+        <a href="about.html" target="_self"><i class="fas fa-user"></i></a>
+          <a id="lg-bag" href="cart.html" target="_self" class="active"><i class="fas fa-shopping-bag"></i></a>
+         </div>
+    </nav>
+   <section id="page-header" class="cart-header">
+      
+      
+      <h2 >Make It Yours</h2>
+      <p >Add your product to the cart</p>
+      
+   </section>
+   <section id="cart" class="section-p1">
+    <table width="100%">
+        <thead>
+            <tr style="background-color: rgb(132, 228, 235);">
+                <td>Remove</td>
+                <td>Image</td>
+                <td>Product</td>
+                <td>Price</td>
+                <td>Quantity</td>
+            </tr>
+        </thead>
+        <tbody id="cart-body">
+            
+        </tbody>
+        
+    </table>
+    <table style="margin-top: 40px;">
+        <tr style="background-color: rgb(100, 224, 237); border: 1px solid black;">
+                <td style="text-align:right; font-weight:bold;">Grand Total:</td>
+                <td id="cart-total">Rs.0</td>
+            </tr>
+    </table>
+    <button  id="checkout-btn">Proceed To Checkout</button>
+   </section>
+   <footer class="section-p1">
+    <div class="col">
+         <img class="logo" src="https://maazsafder.store/cdn/shop/files/MS_Logo_Gold-No_Shadow.png?v=1700499618&width=75" alt="logo"> 
+    </div>
+
+        <div class="col">
+            <h4>Quick Links</h4>
+            <a href="login.html" target="_self">Log In</a>
+            <a href="contact.html" target="_self">Our Outlets</a>
+            <a href="https://maazsafder.store/pages/privacy-policy" target="_blank">Privacy Policy</a>
+            <a href="https://maazsafder.store/pages/refund-and-return-policy" target="_blank">Refund and Return Policy</a>
+            <a href="https://maazsafder.store/pages/terms-conditions" target="_blank">Terms & Conditions</a>
+            <a href="https://maazsafder.store/policies/shipping-policy" target="_blank">Shipping Policy</a>
+            <a href="faq.html" target="_self">FAQs</a>
+        </div>
+            <div class="col">
+         <!-- <img class="logo" src="https://maazsafder.store/cdn/shop/files/MS_Logo_Gold-No_Shadow.png?v=1700499618&width=75" alt="logo">  -->
+         <div class="follow">
+            <h4 >Follow Us</h4>
+         </div>
+         <div class="icons">
+        <a href=" https://maazsafder.store/" target="_blank"><i class="fa-brands fa-facebook"></i></a>
+        <a href="https://www.youtube.com/channel/UCz0M2pV4jOUUQ88lOd2q08A" target="_blank"><i class="fa-brands fa-youtube"></i></a>
+        <a href=" https://instagram.com/maazsafder?utm_" target="_blank"><i class="fa-brands fa-square-instagram"></i></a>
+        <a href=" https://vt.tiktok.com/ZSja6xGMh/" target="_blank"><i class="fa-brands fa-tiktok"></i></a>
+        </div>
+        </div>
+        <div class="copyright">
+            <p>© 2025, Maaz Safder Fragrance</p>
+        </div>
+   </footer>
+    
+   <script>
+//     window.addEventListener("DOMContentLoaded", () => {
+//    const btn = document.querySelector(".add-to-cart");
+//    if (btn) {
+//       btn.addEventListener("click", function() {
+//          alert("Added to cart!");
+//       });
+//    }
+// });
+document.getElementById("checkout-btn").addEventListener("click", function () {
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    // Save items into checkoutCart
+    localStorage.setItem("checkoutCart", JSON.stringify(cart));
+
+    // Empty the cart
+    localStorage.removeItem("cart");
+
+    // Redirect to checkout page
+    window.location.href = "checkout.html";
+});
+    window.onload = loadCart;
+function loadCart() {
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    let cartBody = document.getElementById("cart-body");
+    let grandTotal = 0;
+
+    cartBody.innerHTML = "";
+
+    cart.forEach((item, index) => {
+        let row = document.createElement("tr");
+
+        row.innerHTML = `
+            <td><a href="#" onclick="removeItem(${index})"><i class="fa-solid fa-trash"></i></a></td>
+            <td><img src="${item.img}" width="80"></td>
+            <td>${item.name}</td>
+            <td>Rs.${item.price}</td>
+            <td><input type="number" value="${item.qty}" min="1" onchange="updateQty(${index}, this.value)"></td>
+        `;
+
+        cartBody.appendChild(row);
+
+        grandTotal += item.price * item.qty;
+    });
+
+    document.getElementById("cart-total").innerText = "Rs." + grandTotal;
+}
+
+function removeItem(index) {
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    cart.splice(index, 1);
+    localStorage.setItem("cart", JSON.stringify(cart));
+    loadCart();
+}
+
+function updateQty(index, qty) {
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    qty = parseInt(qty);
+    if (!qty || qty < 1) qty = 1;
+    cart[index].qty = qty;
+    localStorage.setItem("cart", JSON.stringify(cart));
+    loadCart();
+}
+
+// document.getElementById("checkout-btn").addEventListener("click", function () {
+//     // Get current cart directly from localStorage
+//     let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+//     // Save it into another key for checkout page
+//     localStorage.setItem("checkoutCart", JSON.stringify(cart));
+
+//     // Redirect to checkout page
+//     window.location.href = "checkout.html";
+// });
+</script>
+
+
+   <script src="script.js"></script>
+   
+</body>
+</html>
